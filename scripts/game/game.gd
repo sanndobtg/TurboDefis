@@ -71,6 +71,7 @@ func _spawn_players() -> void:
 		if not controller.is_bot():
 			human_count += 1
 			player.set_join_number(human_count)
+			player.super_power = PowerCatalog.find(Session.forced_power)
 		var angle := TAU * float(i) / float(list.size()) + PI / 2.0
 		player.position = Vector3(cos(angle) * 5.0, 0.3, sin(angle) * 5.0)
 		player.facing_yaw = atan2(-player.position.x, -player.position.z)

@@ -16,6 +16,9 @@ var participants: Array[Dictionary] = []
 ## Pour tester une épreuve précise : ["zone_sure", "le_moulin", ...]
 var forced_challenges: Array[String] = []
 
+## Pour tester un super pouvoir (id du PowerCatalog) : donné à tous les humains.
+var forced_power: String = ""
+
 ## Page du menu à afficher au retour (0 = accueil).
 var menu_page: int = 0
 

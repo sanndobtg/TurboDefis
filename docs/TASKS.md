@@ -23,7 +23,7 @@ Voir `docs/SPEC.md`. Les numéros de critères (C1…C18) renvoient à la sectio
   Fichiers : `scripts/player/keyboard_controller.gd`, `scripts/player/controller_factory.gd`, `scripts/game/game.gd`,
   `tests/test_keyboard_controller.gd`. — critère : C9 passe, C15 et C17 vérifiés à la main.
 
-- [ ] T6 [SIMPLE] `Player` : `super_power`, `_power_cd`, signal `power_used`, activation dans `_physics_process` selon la règle 7
+- [x] T6 [SIMPLE] `Player` : `super_power`, `_power_cd`, signal `power_used`, activation dans `_physics_process` selon la règle 7
   (son : `Audio.play_varied("dash")` en attendant un son dédié) ; `Session.forced_power` et son affectation aux humains
   dans `Game._spawn_players` via `PowerCatalog.find`. Fichiers : `scripts/player/player.gd`, `scripts/autoload/session.gd`,
   `scripts/game/game.gd`, `tests/test_player_power.gd`. — critère : C10 à C14 passent, C16 vérifié à la main.

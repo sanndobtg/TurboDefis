@@ -6,6 +6,7 @@ extends CharacterBody3D
 signal fell(player: Player)
 signal bumped(attacker: Player, victim: Player)
 signal ghost_pulsed(player: Player)
+signal power_used(player: Player, power: SuperPower)
 
 enum Status { NONE, PENDING, SUCCESS, FAIL }
 
@@ -35,6 +36,7 @@ var bot_skill := 0.0
 
 # Composants
 var controller: PlayerController
+var super_power: SuperPower
 var tuning := PlayerTuning.new()
 var visual: PlayerVisual
 var name_tag: Label3D
@@ -58,6 +60,7 @@ var facing_yaw := 0.0
 var _stun := 0.0
 var _dash_time := 0.0
 var _dash_cd := 0.0
+var _power_cd := 0.0
 var _coyote := 0.0
 var _jump_buffer := 0.0
 var _was_on_floor := true
@@ -152,6 +155,7 @@ func _physics_process(delta: float) -> void:
 	if controller:
 		controller.poll(delta, self)
 	_dash_cd = maxf(_dash_cd - delta, 0.0)
+	_power_cd = maxf(_power_cd - delta, 0.0)
 	_stun = maxf(_stun - delta, 0.0)
 
 	var input := Vector2.ZERO
@@ -201,6 +205,8 @@ func _physics_process(delta: float) -> void:
 	if controller and can_control() and controller.action_just_pressed():
 		_on_action(dir)
 
+	_try_power()
+
 	move_and_slide()
 	_handle_collisions(delta)
 
@@ -229,6 +235,17 @@ func world_to_input(world_dir: Vector3) -> Vector2:
 	if tuning.invert:
 		out = -out
 	return out
+
+
+func _try_power() -> void:
+	if super_power == null or controller == null or _power_cd > 0.0 or is_ghost or not can_control():
+		return
+	if not controller.power_requested(super_power.get_combo()):
+		return
+	_power_cd = super_power.get_cooldown()
+	super_power.activate(self)
+	Audio.play_varied("dash")
+	power_used.emit(self, super_power)
 
 
 func forward() -> Vector3:
