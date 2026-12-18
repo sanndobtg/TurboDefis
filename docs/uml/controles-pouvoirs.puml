@@ -1,0 +1,96 @@
+@startuml controles-pouvoirs
+class PlayerController <<abstract>> {
+  +poll(delta, player)
+  +get_move() : Vector2
+  +jump_just_pressed() : bool
+  +jump_held() : bool
+  +action_just_pressed() : bool
+  +device_id() : String
+  +device_label() : String
+  +is_bot() : bool
+  +power_requested(combo) : bool
+}
+
+class KeyboardController {
+  {static} SCHEMES
+  -_scheme : Dictionary
+  -_detector : ComboDetector
+  -_letters_prev : PackedStringArray
+  -_letter_typed : bool
+  +_init(scheme_index, shared_keyboard)
+  +power_requested(combo) : bool
+  {static} +help_text(scheme_index) : String
+}
+
+class GamepadController
+class BotController
+
+class ControllerFactory {
+  {static} +create(device, skill, shared_keyboard) : PlayerController
+  {static} +bot_skill(difficulty) : float
+}
+
+class ComboDetector {
+  {static} MAX_GAP = 0.6
+  {static} MAX_LENGTH = 4
+  -_letters : Array[String]
+  -_last_time : float
+  +push(letter, now)
+  +completed(combo) : bool
+  +clear()
+}
+
+class SuperPower <<abstract>> {
+  +get_id() : String
+  +get_title() : String
+  +get_description() : String
+  +get_color() : Color
+  +get_combo() : String
+  +get_cooldown() : float
+  +activate(player)
+}
+
+class RocketPower
+class HighJumpPower
+class QuakePower
+class FreezePower
+
+class PowerCatalog {
+  {static} ALLOWED_LETTERS
+  {static} +all() : Array[SuperPower]
+  {static} +find(id) : SuperPower
+}
+
+class Player {
+  +controller : PlayerController
+  +super_power : SuperPower
+  -_power_cd : float
+  -_try_power()
+  <<signal>> power_used(player, power)
+}
+
+class Session <<autoload>> {
+  +forced_power : String
+}
+
+class Game
+
+PlayerController <|-- KeyboardController
+PlayerController <|-- GamepadController
+PlayerController <|-- BotController
+SuperPower <|-- RocketPower
+SuperPower <|-- HighJumpPower
+SuperPower <|-- QuakePower
+SuperPower <|-- FreezePower
+
+KeyboardController *-- "1" ComboDetector
+Player o-- "1" PlayerController : controller
+Player o-- "0..1" SuperPower : super_power
+Player ..> SuperPower : activate()
+ControllerFactory ..> PlayerController : crée
+ControllerFactory ..> KeyboardController
+PowerCatalog ..> SuperPower : crée
+KeyboardController ..> PowerCatalog : ALLOWED_LETTERS
+Game ..> PowerCatalog : find(forced_power)
+Game ..> Session
+@enduml

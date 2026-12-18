@@ -1,0 +1,33 @@
+@startuml vue-ensemble
+class Game
+class Player
+class PlayerController
+class KeyboardController
+class GamepadController
+class BotController
+class ControllerFactory
+class ComboDetector
+class SuperPower
+class PowerCatalog
+class RocketPower
+class HighJumpPower
+class QuakePower
+class FreezePower
+class Session
+
+PlayerController <|-- KeyboardController
+PlayerController <|-- GamepadController
+PlayerController <|-- BotController
+SuperPower <|-- RocketPower
+SuperPower <|-- HighJumpPower
+SuperPower <|-- QuakePower
+SuperPower <|-- FreezePower
+
+Player --> PlayerController
+Player --> SuperPower
+KeyboardController *-- ComboDetector
+ControllerFactory ..> PlayerController : crée
+PowerCatalog ..> SuperPower : crée
+Game ..> PowerCatalog
+Game ..> Session
+@enduml

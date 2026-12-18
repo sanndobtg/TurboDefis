@@ -44,6 +44,8 @@ Projet **Godot 4** (GDScript), design repris de la maquette Figma (menu de prés
 - Le bouton **ACTION** fait un *dash* qui bouscule les autres (utile pour voler un noyau, éjecter un rival…).
   Certaines épreuves l'utilisent autrement (ex. *Feu vert* : il faut appuyer au bon moment).
 - Les joueurs **éliminés** deviennent des **fantômes** : ACTION déclenche une petite onde qui perturbe les vivants.
+- Dans le **lobby** : SAUT = rejoindre, ACTION = quitter, ENTRÉE/START = lancer, ÉCHAP = retour.
+- Les touches clavier sont « physiques » : le jeu s'adapte tout seul à un clavier AZERTY.
 
 ### Super pouvoirs (Clavier 1)
 Tape les lettres de la combinaison (0,6 s maximum entre deux lettres) :
@@ -59,9 +61,6 @@ Pour tester un pouvoir : dans `scripts/autoload/session.gd`, mets par exemple `v
 (id du `PowerCatalog`), il est alors donné à tous les humains.
 
 Tests : `godot --headless --path . res://tests/run_tests.tscn`
-
-Dans le **lobby** : SAUT = rejoindre, ACTION = quitter, ENTRÉE/START = lancer, ÉCHAP = retour.
-Les touches clavier sont « physiques » : le jeu s'adapte tout seul à un clavier AZERTY.
 
 ---
 
