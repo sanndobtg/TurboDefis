@@ -54,6 +54,10 @@ func _init() -> void:
 	help_col.add_child(UiTheme.label("CLAVIER 1 :  " + KeyboardController.help_text(0), 15, Palette.INK, "body"))
 	help_col.add_child(UiTheme.label("CLAVIER 2 :  " + KeyboardController.help_text(1), 15, Palette.INK, "body"))
 	help_col.add_child(UiTheme.label("MANETTE :  STICK  ·  SAUT : A  ·  ACTION : X / B / RB", 15, Palette.INK, "body"))
+	var powers: Array[String] = []
+	for power in PowerCatalog.all():
+		powers.append("%s : %s" % [power.get_title(), power.get_combo()])
+	help_col.add_child(UiTheme.label("SUPER POUVOIRS :  " + "  ·  ".join(powers), 15, Palette.INK, "body"))
 	help_col.add_child(UiTheme.label("ACTION = DASH (bousculer)  ·  FANTÔMES : ACTION = ONDE DE CHOC", 13, Palette.MUTED, "body_bold"))
 	col.add_child(help)
 

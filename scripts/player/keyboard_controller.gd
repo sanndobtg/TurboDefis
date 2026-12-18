@@ -117,7 +117,7 @@ static func help_text(scheme_index: int) -> String:
 		var keys := ""
 		for k in [KEY_W, KEY_A, KEY_S, KEY_D]:
 			keys += _key_name(k)
-		return "%s  ·  SAUT : ESPACE  ·  ACTION : %s" % [keys, _key_name(KEY_E)]
+		return "FLÈCHES ou %s  ·  SAUT : ESPACE  ·  ACTION : %s" % [keys, _key_name(KEY_E)]
 	return "FLÈCHES  ·  SAUT : CTRL DROIT / 0  ·  ACTION : MAJ DROITE"
 
 

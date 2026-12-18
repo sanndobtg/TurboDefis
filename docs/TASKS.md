@@ -28,7 +28,7 @@ Voir `docs/SPEC.md`. Les numéros de critères (C1…C18) renvoient à la sectio
   dans `Game._spawn_players` via `PowerCatalog.find`. Fichiers : `scripts/player/player.gd`, `scripts/autoload/session.gd`,
   `scripts/game/game.gd`, `tests/test_player_power.gd`. — critère : C10 à C14 passent, C16 vérifié à la main.
 
-- [ ] T7 [SIMPLE] Aide : `KeyboardController.help_text(0)` mentionne « FLÈCHES ou ZQSD » ; menu pause : une ligne
+- [x] T7 [SIMPLE] Aide : `KeyboardController.help_text(0)` mentionne « FLÈCHES ou ZQSD » ; menu pause : une ligne
   « SUPER POUVOIRS » listant `TITRE : COMBINAISON` depuis `PowerCatalog.all()` ; README : tableau des commandes,
   table des combinaisons, commande des tests, usage de `Session.forced_power`.
   Fichiers : `scripts/player/keyboard_controller.gd`, `scripts/ui/hud/pause_menu.gd`, `README.md`. — critère : C18 vérifié à la main.
