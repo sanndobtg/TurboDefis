@@ -13,7 +13,7 @@ Voir `docs/SPEC.md`. Les numéros de critères (C1…C18) renvoient à la sectio
   `PowerCatalog.find(id)`, constante `ALLOWED_LETTERS`), puis les 4 pouvoirs `rocket_power.gd`, `high_jump_power.gd`,
   `quake_power.gd`, `freeze_power.gd` selon la table de la SPEC + `tests/test_power_catalog.gd`. — critère : C6 et C7 passent.
 
-- [ ] T4 [SIMPLE] Ajouter `power_requested(combo: String) -> bool` (retourne `false`, commentaire de doc) dans
+- [x] T4 [SIMPLE] Ajouter `power_requested(combo: String) -> bool` (retourne `false`, commentaire de doc) dans
   `scripts/player/player_controller.gd` + test. — critère : C8 passe.
 
 - [ ] T5 [COMPLEXE] `KeyboardController` : paramètre `shared_keyboard` dans `_init`, flèches ajoutées au déplacement de `kb1`

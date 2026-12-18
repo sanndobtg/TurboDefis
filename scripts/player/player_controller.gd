@@ -39,3 +39,9 @@ func device_label() -> String:
 
 func is_bot() -> bool:
 	return false
+
+
+## Vrai pendant la frame où la combinaison de lettres `combo` vient d'être
+## tapée. Faux par défaut (manette, IA).
+func power_requested(_combo: String) -> bool:
+	return false
