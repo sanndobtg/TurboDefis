@@ -6,7 +6,7 @@ Voir `docs/SPEC.md`. Les numéros de critères (C1…C18) renvoient à la sectio
   appelle ses méthodes `test_*`, affiche OK/ÉCHEC par test, `quit(1)` si au moins un échec. Ajouter un test témoin
   `tests/test_smoke.gd`. — critère : `godot --headless --path . -s tests/run_tests.gd` affiche le test témoin OK et sort avec le code 0.
 
-- [ ] T2 [SIMPLE] Créer `scripts/player/combo_detector.gd` (`ComboDetector`, constantes `MAX_GAP = 0.6`, `MAX_LENGTH = 4`,
+- [x] T2 [SIMPLE] Créer `scripts/player/combo_detector.gd` (`ComboDetector`, constantes `MAX_GAP = 0.6`, `MAX_LENGTH = 4`,
   méthodes `push`, `completed`, `clear`) + `tests/test_combo_detector.gd`. — critère : C1 à C5 passent.
 
 - [ ] T3 [SIMPLE] Créer `scripts/powers/super_power.gd` (`SuperPower`) et `scripts/powers/power_catalog.gd` (`PowerCatalog.all()`,
