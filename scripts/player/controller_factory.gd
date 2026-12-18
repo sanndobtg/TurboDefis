@@ -3,9 +3,9 @@ extends RefCounted
 ## Crée le bon contrôleur à partir de l'identifiant du périphérique.
 
 
-static func create(device: String, skill: float = 0.6) -> PlayerController:
+static func create(device: String, skill: float = 0.6, shared_keyboard: bool = false) -> PlayerController:
 	if device == "kb1":
-		return KeyboardController.new(0)
+		return KeyboardController.new(0, shared_keyboard)
 	if device == "kb2":
 		return KeyboardController.new(1)
 	if device.begins_with("pad"):

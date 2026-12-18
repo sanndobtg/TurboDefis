@@ -57,11 +57,15 @@ func _spawn_players() -> void:
 	var list := Session.participants
 	if list.is_empty():
 		list = Session.default_participants()
+	var devices := []
+	for info in list:
+		devices.append(str(info.get("device", "bot")))
+	var shared_keyboard := devices.has("kb1") and devices.has("kb2")
 	var human_count := 0
 	for i in list.size():
 		var info: Dictionary = list[i]
 		var device := str(info.get("device", "bot"))
-		var controller := ControllerFactory.create(device, float(info.get("skill", 0.6)))
+		var controller := ControllerFactory.create(device, float(info.get("skill", 0.6)), shared_keyboard)
 		var player := Player.new()
 		player.setup(i, str(info.get("name", "JOUEUR")), Palette.player_color(int(info.get("color", i))), controller)
 		if not controller.is_bot():

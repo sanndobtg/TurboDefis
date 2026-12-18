@@ -16,7 +16,7 @@ Voir `docs/SPEC.md`. Les numéros de critères (C1…C18) renvoient à la sectio
 - [x] T4 [SIMPLE] Ajouter `power_requested(combo: String) -> bool` (retourne `false`, commentaire de doc) dans
   `scripts/player/player_controller.gd` + test. — critère : C8 passe.
 
-- [ ] T5 [COMPLEXE] `KeyboardController` : paramètre `shared_keyboard` dans `_init`, flèches ajoutées au déplacement de `kb1`
+- [x] T5 [COMPLEXE] `KeyboardController` : paramètre `shared_keyboard` dans `_init`, flèches ajoutées au déplacement de `kb1`
   si non partagé, clé `"combos"` dans `SCHEMES`, lecture des lettres autorisées (front d'appui, lettres logiques) vers un
   `ComboDetector` avec `Time.get_ticks_msec() / 1000.0`, implémentation de `power_requested` (vide le tampon si reconnu) ;
   `ControllerFactory.create(device, skill, shared_keyboard := false)` ; `Game._spawn_players` calcule `shared_keyboard`.
