@@ -26,7 +26,7 @@ en tapant une suite de lettres propre à chaque pouvoir (ex. `FFGG`), avec un d�
 | `PowerCatalog` (`scripts/powers/power_catalog.gd`) | `static all() -> Array[SuperPower]`, `static find(id: String) -> SuperPower` (null si inconnu). Même style que `ModifierCatalog`. | |
 | `Player` (modifié) | `var super_power: SuperPower`, `signal power_used(player: Player, power: SuperPower)`, recharge `_power_cd`. Dans `_physics_process`, après l'action : si pouvoir, contrôle possible, pas fantôme, recharge à 0 et `controller.power_requested(super_power.get_combo())` → `activate`, recharge, signal, son. | |
 | `Session` (modifié) | `var forced_power: String = ""` : outil de test, comme `forced_challenges` (en attendant l'attribution automatique). | |
-| `tests/run_tests.gd` (SceneTree) | Lanceur : exécute chaque `tests/test_*.gd`, affiche OK/ÉCHEC, code de sortie 1 si échec. Commande : `godot --headless --path . -s tests/run_tests.gd`. | |
+| `tests/run_tests.gd` (Node, scène `tests/run_tests.tscn`) | Lanceur : exécute chaque `tests/test_*.gd`, affiche OK/ÉCHEC, code de sortie 1 si échec. Commande : `godot --headless --path . res://tests/run_tests.tscn`. | |
 
 ## Règles métier
 

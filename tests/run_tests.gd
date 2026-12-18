@@ -1,7 +1,7 @@
-extends SceneTree
-## Lanceur de tests : godot --headless --path . -s tests/run_tests.gd
+extends Node
+## Lanceur de tests : godot --headless --path . res://tests/run_tests.tscn
 
-func _init() -> void:
+func _ready() -> void:
 	var failures := 0
 	var dir := DirAccess.open("res://tests")
 	var files: Array[String] = []
@@ -10,7 +10,12 @@ func _init() -> void:
 			files.append(f)
 	files.sort()
 	for f in files:
-		var instance = load("res://tests/" + f).new()
+		var script = load("res://tests/" + f)
+		if script == null:
+			print("ÉCHEC  %s (chargement impossible)" % f)
+			failures += 1
+			continue
+		var instance = script.new()
 		for m in instance.get_method_list():
 			var name: String = m["name"]
 			if not name.begins_with("test_"):
@@ -19,4 +24,4 @@ func _init() -> void:
 			print("%s %s.%s" % ["OK    " if ok else "ÉCHEC ", f, name])
 			if not ok:
 				failures += 1
-	quit(1 if failures > 0 else 0)
+	get_tree().quit(1 if failures > 0 else 0)

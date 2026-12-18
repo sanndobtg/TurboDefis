@@ -4,12 +4,12 @@ Voir `docs/SPEC.md`. Les numéros de critères (C1…C18) renvoient à la sectio
 
 - [x] T1 [SIMPLE] Créer le lanceur de tests `tests/run_tests.gd` (extends SceneTree) : charge chaque `tests/test_*.gd`,
   appelle ses méthodes `test_*`, affiche OK/ÉCHEC par test, `quit(1)` si au moins un échec. Ajouter un test témoin
-  `tests/test_smoke.gd`. — critère : `godot --headless --path . -s tests/run_tests.gd` affiche le test témoin OK et sort avec le code 0.
+  `tests/test_smoke.gd`. — critère : `godot --headless --path . res://tests/run_tests.tscn` affiche le test témoin OK et sort avec le code 0.
 
 - [x] T2 [SIMPLE] Créer `scripts/player/combo_detector.gd` (`ComboDetector`, constantes `MAX_GAP = 0.6`, `MAX_LENGTH = 4`,
   méthodes `push`, `completed`, `clear`) + `tests/test_combo_detector.gd`. — critère : C1 à C5 passent.
 
-- [ ] T3 [SIMPLE] Créer `scripts/powers/super_power.gd` (`SuperPower`) et `scripts/powers/power_catalog.gd` (`PowerCatalog.all()`,
+- [x] T3 [SIMPLE] Créer `scripts/powers/super_power.gd` (`SuperPower`) et `scripts/powers/power_catalog.gd` (`PowerCatalog.all()`,
   `PowerCatalog.find(id)`, constante `ALLOWED_LETTERS`), puis les 4 pouvoirs `rocket_power.gd`, `high_jump_power.gd`,
   `quake_power.gd`, `freeze_power.gd` selon la table de la SPEC + `tests/test_power_catalog.gd`. — critère : C6 et C7 passent.
 
